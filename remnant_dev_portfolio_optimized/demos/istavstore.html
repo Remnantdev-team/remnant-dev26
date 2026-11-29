@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <title>IStavStore — iPhone и сервис Apple на ул. Пушкина, 00 (Демо)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --surface-base: #FFFFFF;
+      --surface-subtle: #F5F5F7;
+      --surface-muted: #EBEDF0;
+      --text-primary: #2D2B30;
+      --text-heading: #272729;
+      --text-secondary: #454547;
+      --text-muted: #5C5E66;
+      --border-default: #B5C7D8;
+      --border-subtle: #E2E6EC;
+      --accent: #155BD0;
+      --accent-hover: #0E4AB0;
+      --accent-soft: #EBF2FC;
+      --radius-card: 21px;
+      --radius-pill: 9999px;
+      --header-h: 44px;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--surface-base);
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a, button, select {
+      font: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -48px;
+      z-index: 1000;
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 160ms ease-out;
+    }
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: var(--header-h);
+      padding-top: env(safe-area-inset-top);
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: saturate(180%) blur(16px);
+    }
+
+    .header-inner {
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-heading);
+      white-space: nowrap;
+    }
+
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 4px 0;
+      transition: color 150ms ease-out;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, transform 160ms ease-out;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-base);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--surface-base);
+      padding: 16px 20px 20px;
+      overscroll-behavior: contain;
+    }
+
+    .mobile-nav.is-open {
+      display: block;
+    }
+
+    .mobile-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .mobile-nav a {
+      display: block;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-heading);
+      padding: 6px 0;
+    }
+
+    /* Demo Notice Bar */
+    .demo-bar {
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* Sections */
+    section {
+      scroll-margin-top: 64px;
+      padding: 64px 0;
+    }
+
+    .section-muted {
+      background: var(--surface-subtle);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--text-heading);
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 51px);
+      font-weight: 700;
+      line-height: 1.08;
+    }
+
+    h2 {
+      font-size: clamp(28px, 3.6vw, 43px);
+      font-weight: 700;
+      line-height: 1.12;
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 48px;
+      text-align: center;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin-inline: auto;
+      display: grid;
+      gap: 16px;
+      justify-items: center;
+    }
+
+    .hero-lead {
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 500;
+      color: var(--text-secondary);
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .hero-meta {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .hero-media {
+      margin-top: 36px;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .hero-media img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    /* Filter bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border-default);
+      background: var(--surface-base);
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      background: var(--text-heading);
+      border-color: var(--text-heading);
+      color: #FFFFFF;
+    }
+
+    /* Catalog Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .phone-preview {
+      border-radius: 16px;
+      background: var(--surface-base);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 12px;
+      background: #FFFFFF;
+      transition: opacity 180ms ease-out;
+    }
+
+    .product-header {
+      display: grid;
+      gap: 4px;
+    }
+
+    .product-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      min-height: 42px;
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      padding: 2px;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .swatch-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+    }
+
+    .swatch-dot {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+    }
+
+    .swatch-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .storage-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .storage-btn {
+      border: 1px solid var(--border-default);
+      background: var(--surface-base);
+      color: var(--text-primary);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .storage-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .product-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price-block {
+      display: grid;
+      gap: 2px;
+    }
+
+    .price-main {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .price-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Repair Calculator & Split Layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .panel-card {
+      background: var(--surface-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-heading);
+    }
+
+    .select-input {
+      width: 100%;
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--surface-base);
+      color: var(--text-primary);
+      font-size: 15px;
+      transition: border-color 150ms ease-out;
+    }
+
+    .select-input option {
+      background-color: #FFFFFF;
+      color: #1D1D1F;
+    }
+
+    .select-input:hover {
+      border-color: var(--accent);
+    }
+
+    .issue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .issue-btn {
+      text-align: left;
+      border: 1px solid var(--border-default);
+      background: var(--surface-base);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color 150ms ease-out, border-color 150ms ease-out;
+    }
+
+    .issue-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .repair-result {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .repair-result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .repair-price {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .repair-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .media-card {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-base);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .media-caption {
+      padding: 20px 24px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .media-caption p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Benefits */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .benefit-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .benefit-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .benefit-card p {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    /* Trade-in & Accessories */
+    .tradein-result {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--surface-subtle);
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .tradein-amount {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .acc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .acc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 15px;
+    }
+
+    .acc-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .acc-price {
+      font-weight: 600;
+      color: var(--text-heading);
+      white-space: nowrap;
+    }
+
+    /* Contacts */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 16px;
+    }
+
+    .info-row {
+      display: grid;
+      gap: 4px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .info-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-heading);
+      text-decoration: none;
+    }
+
+    a.info-value:hover {
+      color: var(--accent);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--surface-subtle);
+      padding: 32px 0 calc(32px + env(safe-area-inset-bottom));
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 48px 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .issue-grid {
+        grid-template-columns: 1fr;
+      }
+      .panel-card {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" translate="no">
+        <span>IStavStore</span>
+        <span class="demo-pill" translate="yes">Демо-проект</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#catalog">Каталог iPhone</a>
+        <a href="#repair">Ремонт</a>
+        <a href="#benefits">Гарантии</a>
+        <a href="#tradein">Trade-in и аксессуары</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#contacts">Связаться</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          aria-label="Открыть меню навигации"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Мобильное меню">
+      <ul>
+        <li><a href="#catalog">Каталог iPhone</a></li>
+        <li><a href="#repair">Ремонт</a></li>
+        <li><a href="#benefits">Гарантии</a></li>
+        <li><a href="#tradein">Trade-in и аксессуары</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="demo-bar">
+    <div class="container">
+      Демо-проект сайта для магазина и сервиса Apple — указаны средние рыночные цены в рублях и условный адрес.
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-copy">
+          <h1>Оригинальные iPhone и ремонт в день обращения</h1>
+          <p class="hero-lead">
+            Поможем подобрать новый iPhone, перенесём данные при вас или заменим экран и аккумулятор за час на улице Пушкина, 00.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog">Подобрать iPhone</a>
+            <a class="btn btn-secondary" href="#repair">Рассчитать ремонт</a>
+          </div>
+          <p class="hero-meta">ул. Пушкина, 00 · Ежедневно с 10:00 до 21:00 · Бесплатная диагностика</p>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="../assets/img/istav_01_37c441.webp"
+            alt="Линейка техники Apple — MacBook, iPad, iPhone, AirPods и Apple Watch"
+            style="background:#FFFFFF;object-fit:contain;padding:18px;"
+            fetchpriority="high"
+           width="1000" height="800">
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Линейка iPhone</h2>
+            <p style="color: var(--text-secondary); margin-top: 8px;">Выберите серию, цвет и объём памяти — фото и цена обновятся сразу.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Фильтр линейки iPhone">
+            <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Все модели</button>
+            <button type="button" class="filter-chip" data-filter="pro" aria-pressed="false">Серия Pro</button>
+            <button type="button" class="filter-chip" data-filter="base" aria-pressed="false">Базовые</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- Repair Calculator -->
+    <section class="section-muted" id="repair">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Ремонт iPhone</h2>
+            <p style="color: var(--text-secondary); margin-top: 8px;">Узнайте примерную стоимость и время работы до визита в сервис.</p>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="panel-card">
+            <div class="field-group">
+              <label class="field-label" for="repairModel">Модель устройства</label>
+              <select class="select-input" id="repairModel" name="repairModel">
+                <option value="16pro">iPhone 16 Pro</option>
+                <option value="16">iPhone 16</option>
+                <option value="15pro">iPhone 15 Pro</option>
+                <option value="15">iPhone 15</option>
+                <option value="14pro">iPhone 14 Pro</option>
+                <option value="14">iPhone 14</option>
+                <option value="13">iPhone 13</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="issueGroupLabel">Что случилось с телефоном</span>
+              <div class="issue-grid" role="group" aria-labelledby="issueGroupLabel" id="issueButtons">
+                <button type="button" class="issue-btn" data-issue="screen" aria-pressed="true">Замена дисплея</button>
+                <button type="button" class="issue-btn" data-issue="battery" aria-pressed="false">Замена аккумулятора</button>
+                <button type="button" class="issue-btn" data-issue="backglass" aria-pressed="false">Замена заднего стекла</button>
+                <button type="button" class="issue-btn" data-issue="port" aria-pressed="false">Разъём зарядки</button>
+                <button type="button" class="issue-btn" data-issue="diag" aria-pressed="false">Диагностика</button>
+              </div>
+            </div>
+
+            <div class="repair-result" aria-live="polite">
+              <div class="repair-result-top">
+                <span id="repairSummaryTitle" style="font-weight: 600; color: var(--text-heading);">iPhone 16 Pro — Замена дисплея</span>
+                <span class="repair-price tabular" id="repairPrice">32&nbsp;000&nbsp;₽</span>
+              </div>
+              <div class="repair-meta">
+                <span id="repairTime">Время работы: ~60&nbsp;мин</span>
+                <span id="repairWarranty">Гарантия: 90&nbsp;дней</span>
+              </div>
+              <div>
+                <a class="btn btn-primary" href="#contacts">Связаться с сервисом</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <img
+              src="../assets/img/istav_02_934ad4.webp"
+              alt="Чистый стол сервисного мастера с разобранным смартфоном и инструментами"
+              width="1200"
+              height="896"
+              loading="lazy"
+            >
+            <div class="media-caption">
+              <h3>Прозрачный ремонт без скрытых доплат</h3>
+              <p>Согласуем цену до начала работ. Ставим оригинальные модули и проверенные OEM-комплектующие с сохранением влагозащитной проклейки.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="benefits">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Почему выбирают IStavStore</h2>
+          </div>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3>Диагностика за 15&nbsp;минут</h3>
+            <p>Проверяем состояние батареи, плат и датчиков бесплатно — даже если вы решите не ремонтировать устройство.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>Честная гарантия</h3>
+            <p>Официальный гарантийный талон на каждый смартфон и 90&nbsp;дней гарантии на выполненные ремонтные работы.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <h3>Перенос данных при вас</h3>
+            <p>Перенесём фото, контакты и приложения со старого телефона на новый iPhone, наклеим стекло и настроим Apple&nbsp;ID.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+            </div>
+            <h3>Обмен по Trade-in</h3>
+            <p>Оценим ваш текущий iPhone на месте за 10&nbsp;минут и зачтём его стоимость в счёт покупки нового устройства.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trade-in & Accessories -->
+    <section class="section-muted" id="tradein">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Trade-in и аксессуары</h2>
+            <p style="color: var(--text-secondary); margin-top: 8px;">Оцените скидку за старый iPhone и подберите защиту для нового.</p>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="panel-card">
+            <h3>Оценка по Trade-in</h3>
+            <p style="color: var(--text-secondary); font-size: 15px;">Укажите модель и состояние вашего устройства, чтобы увидеть ориентировочную скидку.</p>
+
+            <div class="field-group">
+              <label class="field-label" for="tradeModel">Ваш текущий iPhone</label>
+              <select class="select-input" id="tradeModel" name="tradeModel">
+                <option value="15">iPhone 15</option>
+                <option value="14pro">iPhone 14 Pro</option>
+                <option value="14">iPhone 14</option>
+                <option value="13">iPhone 13</option>
+                <option value="12">iPhone 12</option>
+                <option value="11">iPhone 11</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="tradeCondition">Состояние корпуса и экрана</label>
+              <select class="select-input" id="tradeCondition" name="tradeCondition">
+                <option value="excellent">Отличное — без царапин, АКБ от 85%</option>
+                <option value="good">Хорошее — мелкие следы использования</option>
+                <option value="worn">Есть сколы или слабый аккумулятор</option>
+              </select>
+            </div>
+
+            <div class="tradein-result" aria-live="polite">
+              <div>
+                <div style="font-size: 13px; color: var(--text-muted);">Ориентировочная скидка</div>
+                <div class="tradein-amount tabular" id="tradeValue">до 34&nbsp;000&nbsp;₽</div>
+              </div>
+              <a class="btn btn-secondary btn-sm" href="#contacts">Связаться</a>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <img
+              src="../assets/img/istav_03_df0a5b.webp"
+              alt="Смартфон, магнитная зарядка, силиконовый чехол и беспроводные наушники"
+              width="1200"
+              height="896"
+              loading="lazy"
+            >
+            <div class="media-caption">
+              <h3>Аксессуары в наличии</h3>
+              <ul class="acc-list">
+                <li class="acc-item">
+                  <span>Защитное стекло с установкой</span>
+                  <span class="acc-price tabular">от 1&nbsp;290&nbsp;₽</span>
+                </li>
+                <li class="acc-item">
+                  <span>Чехол с поддержкой MagSafe</span>
+                  <span class="acc-price tabular">от 2&nbsp;490&nbsp;₽</span>
+                </li>
+                <li class="acc-item">
+                  <span>Адаптер питания USB-C 20W</span>
+                  <span class="acc-price tabular">от 2&nbsp;990&nbsp;₽</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts (no form) -->
+    <section id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Контакты</h2>
+            <p style="color: var(--text-secondary); margin-top: 8px;">Приходите в магазин на диагностику и подбор устройства или свяжитесь напрямую.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="panel-card">
+            <div class="contact-info">
+              <div class="info-row">
+                <span class="info-label">Адрес магазина и сервиса</span>
+                <span class="info-value">улица Пушкина, 00</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Режим работы</span>
+                <span class="info-value">Ежедневно, 10:00–21:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="contact-info">
+              <div class="info-row">
+                <span class="info-label">Телефон для связи (демо)</span>
+                <a class="info-value tabular" href="tel:+79000000000">+7 (900) 000-00-00</a>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Мессенджер и статус</span>
+                <span style="font-size: 15px; color: var(--text-secondary);">Telegram: @istavstore_demo · Демонстрационный сайт портфолио (средние рыночные цены).</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong translate="no">IStavStore</strong> · ул. Пушкина, 00 · Демо-проект для портфолио (средние рыночные цены).
+      </div>
+      <div class="footer-links">
+        <a href="#catalog">Каталог</a>
+        <a href="#repair">Ремонт</a>
+        <a href="#tradein">Trade-in</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PRODUCTS = [
+        {
+          id: 'iphone-16-pro',
+          name: 'iPhone 16 Pro',
+          series: 'pro',
+          desc: 'Титановый корпус, дисплей ProMotion 120 Гц и камера 48 Мп.',
+          colors: [
+            {
+              name: 'Натуральный титан',
+              hex: '#B9B4AC',
+              img: '../assets/img/istav_04_e24af0.webp'
+            },
+            {
+              name: 'Чёрный титан',
+              hex: '#2E2F33',
+              img: '../assets/img/istav_05_45f133.webp'
+            }
+          ],
+          storage: [
+            { size: '128 ГБ', price: 74990 },
+            { size: '256 ГБ', price: 78890 },
+            { size: '512 ГБ', price: 82890 }
+          ]
+        },
+        {
+          id: 'iphone-16',
+          name: 'iPhone 16',
+          series: 'base',
+          desc: 'Чип A18, кнопка управления камерой и автономность на весь день.',
+          colors: [
+            {
+              name: 'Ультрамарин',
+              hex: '#4E67C8',
+              img: '../assets/img/istav_06_798668.webp'
+            },
+            {
+              name: 'Белый',
+              hex: '#F4F4F2',
+              img: '../assets/img/istav_07_8cc7e3.webp'
+            }
+          ],
+          storage: [
+            { size: '128 ГБ', price: 58990 },
+            { size: '256 ГБ', price: 74600 }
+          ]
+        },
+        {
+          id: 'iphone-15',
+          name: 'iPhone 15',
+          series: 'base',
+          desc: 'Dynamic Island, разъём USB-C и основная камера 48 Мп.',
+          colors: [
+            {
+              name: 'Голубой',
+              hex: '#C4D9EC',
+              img: '../assets/img/istav_08_e5bc52.webp'
+            },
+            {
+              name: 'Чёрный',
+              hex: '#34363A',
+              img: '../assets/img/istav_09_81f574.webp'
+            }
+          ],
+          storage: [
+            { size: '128 ГБ', price: 50500 },
+            { size: '256 ГБ', price: 58900 }
+          ]
+        },
+        {
+          id: 'iphone-16e',
+          name: 'iPhone 16e',
+          series: 'base',
+          desc: 'Современный чип, OLED-дисплей 6,1″ и компактный корпус без лишнего.',
+          colors: [
+            {
+              name: 'Чёрный',
+              hex: '#252629',
+              img: '../assets/img/istav_10_a37aea.webp'
+            },
+            {
+              name: 'Белый',
+              hex: '#F5F5F7',
+              img: '../assets/img/istav_11_2d79d5.webp'
+            }
+          ],
+          storage: [
+            { size: '128 ГБ', price: 45390 },
+            { size: '256 ГБ', price: 54990 }
+          ]
+        }
+      ];
+
+      const REPAIR_PRICES = {
+        '16pro': { label: 'iPhone 16 Pro', screen: 32000, battery: 19000, backglass: 12000, port: 10000, diag: 0 },
+        '16':    { label: 'iPhone 16',     screen: 22000, battery: 18000, backglass: 15000, port: 10000, diag: 0 },
+        '15pro': { label: 'iPhone 15 Pro', screen: 27000, battery: 10000, backglass: 10000, port: 8000,  diag: 0 },
+        '15':    { label: 'iPhone 15',     screen: 20000, battery: 10000, backglass: 10000, port: 8000,  diag: 0 },
+        '14pro': { label: 'iPhone 14 Pro', screen: 20000, battery: 8000,  backglass: 7000,  port: 6000,  diag: 0 },
+        '14':    { label: 'iPhone 14',     screen: 14000, battery: 8000,  backglass: 7000,  port: 6000,  diag: 0 },
+        '13':    { label: 'iPhone 13',     screen: 13000, battery: 7000,  backglass: 6000,  port: 5000,  diag: 0 }
+      };
+
+      const ISSUE_INFO = {
+        screen:    { label: 'Замена дисплея',        time: '~60\u00A0мин', warranty: '90\u00A0дней' },
+        battery:   { label: 'Замена аккумулятора',   time: '~40\u00A0мин', warranty: '90\u00A0дней' },
+        backglass: { label: 'Замена заднего стекла', time: '~90\u00A0мин', warranty: '90\u00A0дней' },
+        port:      { label: 'Разъём зарядки',        time: '~45\u00A0мин', warranty: '90\u00A0дней' },
+        diag:      { label: 'Диагностика',           time: '15–20\u00A0мин', warranty: 'Бесплатно' }
+      };
+
+      const TRADE_BASE = {
+        '15': 34000,
+        '14pro': 32000,
+        '14': 24000,
+        '13': 19000,
+        '12': 13000,
+        '11': 9000
+      };
+
+      const TRADE_MULT = {
+        excellent: 1,
+        good: 0.85,
+        worn: 0.6
+      };
+
+      const state = {
+        filter: 'all',
+        selected: {},
+        repairModel: '16pro',
+        repairIssue: 'screen'
+      };
+
+      PRODUCTS.forEach(function (p) {
+        state.selected[p.id] = { colorIdx: 0, storageIdx: 0 };
+      });
+
+      const rubFormatter = new Intl.NumberFormat('ru-RU');
+
+      function formatRub(amount) {
+        return rubFormatter.format(amount) + '\u00A0₽';
+      }
+
+      const catalogGrid = document.getElementById('catalogGrid');
+
+      function renderCatalog() {
+        const filtered = PRODUCTS.filter(function (p) {
+          return state.filter === 'all' || p.series === state.filter;
+        });
+
+        catalogGrid.innerHTML = filtered.map(function (p) {
+          const sel = state.selected[p.id];
+          const color = p.colors[sel.colorIdx];
+          const storage = p.storage[sel.storageIdx];
+
+          const swatches = p.colors.map(function (c, idx) {
+            return (
+              '<button type="button" class="swatch-btn" data-action="color" data-id="' + p.id + '" data-idx="' + idx + '"' +
+              ' aria-pressed="' + (idx === sel.colorIdx ? 'true' : 'false') + '"' +
+              ' aria-label="Цвет ' + c.name + '">' +
+              '<span class="swatch-dot" style="background:' + c.hex + ';"></span>' +
+              '</button>'
+            );
+          }).join('');
+
+          const storages = p.storage.map(function (s, idx) {
+            return (
+              '<button type="button" class="storage-btn tabular" data-action="storage" data-id="' + p.id + '" data-idx="' + idx + '"' +
+              ' aria-pressed="' + (idx === sel.storageIdx ? 'true' : 'false') + '">' +
+              s.size +
+              '</button>'
+            );
+          }).join('');
+
+          return (
+            '<article class="product-card">' +
+              '<div class="phone-preview">' +
+                '<img class="phone-photo" src="' + color.img + '" alt="' + p.name + ' в цвете ' + color.name + '" width="600" height="450" loading="lazy">' +
+              '</div>' +
+              '<div class="product-header">' +
+                '<h3>' + p.name + '</h3>' +
+                '<p class="product-desc">' + p.desc + '</p>' +
+              '</div>' +
+              '<div>' +
+                '<div class="swatch-row">' + swatches + '</div>' +
+                '<div class="swatch-label" style="margin-top:6px;">' + color.name + '</div>' +
+              '</div>' +
+              '<div class="storage-row">' + storages + '</div>' +
+              '<div class="product-footer">' +
+                '<div class="price-block">' +
+                  '<span class="price-main tabular">' + formatRub(storage.price) + '</span>' +
+                  '<span class="price-note">демо-цена</span>' +
+                '</div>' +
+                '<a class="btn btn-primary btn-sm" href="#contacts">Связаться</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      catalogGrid.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === 'color') {
+          state.selected[id].colorIdx = Number(btn.dataset.idx);
+          renderCatalog();
+        } else if (action === 'storage') {
+          state.selected[id].storageIdx = Number(btn.dataset.idx);
+          renderCatalog();
+        }
+      });
+
+      document.querySelectorAll('.filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          state.filter = chip.dataset.filter;
+          document.querySelectorAll('.filter-chip').forEach(function (c) {
+            c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+          });
+          renderCatalog();
+        });
+      });
+
+      // Repair Calculator
+      const repairModelEl = document.getElementById('repairModel');
+      const issueButtonsEl = document.getElementById('issueButtons');
+      const repairSummaryTitle = document.getElementById('repairSummaryTitle');
+      const repairPriceEl = document.getElementById('repairPrice');
+      const repairTimeEl = document.getElementById('repairTime');
+      const repairWarrantyEl = document.getElementById('repairWarranty');
+
+      function updateRepair() {
+        const modelData = REPAIR_PRICES[state.repairModel];
+        const issueData = ISSUE_INFO[state.repairIssue];
+        const price = modelData[state.repairIssue];
+
+        repairSummaryTitle.textContent = modelData.label + ' — ' + issueData.label;
+        repairPriceEl.textContent = price === 0 ? 'Бесплатно' : formatRub(price);
+        repairTimeEl.textContent = 'Время работы: ' + issueData.time;
+        repairWarrantyEl.textContent = price === 0 ? 'Без обязательств' : 'Гарантия: ' + issueData.warranty;
+      }
+
+      repairModelEl.addEventListener('change', function () {
+        state.repairModel = repairModelEl.value;
+        updateRepair();
+      });
+
+      issueButtonsEl.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-issue]');
+        if (!btn) return;
+        state.repairIssue = btn.dataset.issue;
+        issueButtonsEl.querySelectorAll('button[data-issue]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        updateRepair();
+      });
+
+      // Trade-in
+      const tradeModelEl = document.getElementById('tradeModel');
+      const tradeConditionEl = document.getElementById('tradeCondition');
+      const tradeValueEl = document.getElementById('tradeValue');
+
+      function updateTradein() {
+        const base = TRADE_BASE[tradeModelEl.value] || 15000;
+        const mult = TRADE_MULT[tradeConditionEl.value] || 1;
+        const rounded = Math.round((base * mult) / 500) * 500;
+        tradeValueEl.textContent = 'до ' + formatRub(rounded);
+      }
+
+      tradeModelEl.addEventListener('change', updateTradein);
+      tradeConditionEl.addEventListener('change', updateTradein);
+
+      // Mobile menu
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileNav = document.getElementById('mobileNav');
+
+      menuToggle.addEventListener('click', function () {
+        const open = mobileNav.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuToggle.setAttribute('aria-label', open ? 'Закрыть меню навигации' : 'Открыть меню навигации');
+      });
+
+      mobileNav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileNav.classList.remove('is-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      renderCatalog();
+      updateRepair();
+      updateTradein();
+    })();
+  </script>
+</body>
+</html>
